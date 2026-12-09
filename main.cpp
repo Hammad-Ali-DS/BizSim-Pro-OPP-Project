@@ -267,7 +267,7 @@ while(choice!=0){
             }
             case 8:{
                 AltmanzScore z;
-                double wc, lia, asset, retain, ebit, mv, sale;
+                double wc, lia, asset, retain, ebit, mv, sale, zvalue;
                 
                 cout<<"Enter Asset Value (PKR)                : "; TAsset:  cin>>asset;
                 if(asset<0){  cout<<"Invalid Input... Enter Asset Value Again      : "; goto TAsset;  }
@@ -276,7 +276,7 @@ while(choice!=0){
                 if(lia<0){  cout<<"Invalid Input... Enter Liabilities (pkr)        : "; goto TLia;  }
                 
                 cout<<"Enter Retained Erning (PKR)            : "; TRetain: cin>>retain;
-                if(retain<0){  cout<<"Invalid Input... Enter Retained Erning Again : "; goto TRetain;  }
+                if(retain<0){  cout<<"Invalid Input... Enter Retained Earnings Again : "; goto TRetain;  }
         
                 cout<<"Enter EBIT- operating Income (PKR)     : "; TEBIT:   cin>>ebit;
                 if(ebit<0){  cout<<"Invalid Input... Enter operating Income Again  : "; goto TEBIT;  }
@@ -287,9 +287,9 @@ while(choice!=0){
                 cout<<"Enter Sales Value (PKR)                : "; TSales:  cin>>sale;
                 if(sale<0){  cout<<"Invalid Input... Enter Sales (PKR) Again       : "; goto TSales;  }
                 wc=asset-lia;
-                // z.calculate(wc, asset, lia, mv, sale, retain, ebit);
+                zvalue= z.calculate(wc, asset, lia, mv, sale, retain, ebit);
                 
-                cout << "\nCalculated Altman Z-Score: " << z.calculate(wc, asset, lia, mv, sale, retain, ebit) << endl;
+                cout << "\nCalculated Altman Z-Score: " << zvalue << endl;
                 cout << "Category: " << z.getrisk(z.calculate(wc, asset, lia, mv, sale, retain, ebit)) << endl;
         
 
