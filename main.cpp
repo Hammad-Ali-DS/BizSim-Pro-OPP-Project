@@ -4,15 +4,17 @@
 #include<cmath>
 #include <random>
 #include <limits>
-#include "person.h"
-#include "business.h"
-#include "Products.h"
-#include "customer.h"
-#include "employee.h"
-#include "altmanzscore.h"
-#include "loananalysis.h"
-#include "marketevent.h"
-#include "simulator.h"
+// #include "person.h"
+// #include "business.h"
+// #include "Products.h"
+// #include "customer.h"
+// #include "employee.h"
+// #include "altmanzscore.h"
+// #include "loananalysis.h"
+// #include "marketevent.h"
+// #include "simulator.h"
+
+#include "BizsimPro.h"
 
 using namespace std;
 
@@ -36,6 +38,28 @@ void displayDashboard(const business &b, double breakEvenUnits, double score) {
     cout << " Risk Zone           : " << AltmanzScore::getrisk(score) << endl;
     cout << "=======================================================" << endl;
 }
+
+void checkvalue(int& a){
+    while(!(cin >> a)){
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Please enter an Integer: ";
+    }
+}
+void checkvalue(double& a){
+    while(!(cin >> a)){
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Please enter Valid Value: ";
+    }
+}
+// void checkvalue(string& a){
+//     while(!(getline(cin, a))){
+//         cin.clear();
+//         cin.ignore(numeric_limits<streamsize>::max(), '\n');
+//         cout << "Invalid input. Please enter a Correct Value: ";
+//     }
+// }
 
 int main(){
 business b1;
@@ -63,9 +87,9 @@ while(choice!=0){
         cout << "10. Apply Market Event" << endl;
         cout << "11. Full Executive Dashboard" << endl;
         cout << "0.  Exit" << endl;
-        cout << "Select Option: ";
-        cin >> choice;       
- 
+        cout << "Select Option: ";       
+
+        checkvalue(choice);
 
         switch(choice){
             case 1:{
@@ -74,30 +98,26 @@ while(choice!=0){
             }
             case 2:{
                 double a;
+                do{
                 cout<<"Enter Revenue Amount to Add (PKR): ";
-                Revenue:
-                cin>>a;
-                if(a>0){
-                    b1.setrevenue(a);
-                }
-                else{
+                checkvalue(a);
+                if(a<=0){
                     cout<<"\nInvalid Input...! Enter Amount Greater Than RS:0.... : ";
-                    goto Revenue;
                 }
+                }while(a<=0);
+                b1.setrevenue(a);
                 break; // Option 2 : Revenue add break here
             }
             case 3:{
                 double b;
-                cout<<"Enter Expense Amount to Add (PKR): ";
-                Expense:
-                cin>>b;
-                if(b>0){
-                    b1.setexpense(b);
-                }
-                else {
-                    cout<<"\n Invalid Input....! Enter Expeense Amount Greater than Rs: 0.... : ";
-                    goto Expense;
-                }
+                do{
+                    cout<<"Enter Expense Amount to Add (PKR): ";
+                    checkvalue(b);
+                    if(b<=0){
+                    cout<<"\n Invalid Input....! Dont input (- Ngative value). Enter Expeense Amount Greater than Rs: 0.... : ";
+                    }
+                }while(b<=0);
+            b1.setexpense(b);
                 break;
             }
             case 4:{
@@ -109,7 +129,7 @@ while(choice!=0){
                 cout<<"\n 3. Remove a  Products";
                 cout<<"\n 0. Return To Main Menu"<<endl;
                 cout<<"Enter your Choice : ";
-                cin>>x;
+                checkvalue(x);
                     switch(x){
                         case 1:{
                          cout << "\n\n==============================================\n" << endl;
@@ -122,45 +142,43 @@ while(choice!=0){
                         }
                         case 2:{
                             int j=-1;
-                            
                             cout<<"Enter the Number Of Products To ADD : ";
-                            ProductNo:
-                            cin>>j;
-                            if( j==0 || j<=0){
+                            do{
+                                checkvalue(j);
+                                if(j<=0){
                                 cout<<"Please Enter a Valid Product Number : ";
-                                goto ProductNo;
-                            }
+                                }
+                            }while(j<=0);
                             cin.ignore();
                             for(int i=0; i<j; i++){
                                 string n;
                                 double p;
                                 int q;
-                                
+    
                                 cout<<"Enter Product "<<i+1<<" Name :  ";
+                                cin.ignore(numeric_limits<streamsize>::max(), '\n');
                                 getline(cin, n);
-                                cout<<endl<<"Enter Product "<<i+1<<" price :  ";
-                                ProductPrice:
-                                cin>>p;
-                                if(p==0 || p<0){
+
+                                cout<<"\n Enter Product "<<i+1<<" price :  ";
+                                do{
+                                    checkvalue(p);
+                                    if(p<=0){
                                     cout<<"\nProduct Price must be greater than 0.... Enter Again  : ";
-                                   goto ProductPrice;
-                                }
+                                    }
+                                }while(p<=0);
+
                                 cout<<endl<<"Enter Product "<<i+1<<" Quantity :  ";
-                                ProductQuantity:
-                                cin>>q;
-                                 if(q==0 || q<0){
-                                    cout<<"\nProduct Quantity must be greater than 0.... Enter Again  : ";
-                                   goto ProductQuantity;
-                                }
-                                cin.ignore();
+                                do{
+                                    checkvalue(q);
+                                    if(q<=0){
+                                    cout<<"\nProduct Quantity must be greater than 0.... Enter Again  : ";}
+                                }while(q<=0);
                                 
                                 Products np(n, p, q);
                                 item.push_back(np);
                                 cout<<endl;
                             }
                             cout<<"Products Added Successfully...!"<<endl;
-                        
-                            
                             break;
                         }
                         case 3:{
@@ -169,17 +187,17 @@ while(choice!=0){
                             }
                             else{
                                 int pid;
-                                ProductRemoving:
                                 cout<<"Enter the Product No. : ";
-                                cin>>pid;
-                                if(pid>0 && pid<=((int)item.size())){
+                                do{
+                                    checkvalue(pid);
+                                    if(pid>0 && pid<=((int)item.size())){
                                     item.erase(item.begin()+(pid-1));
                                     cout<<"Product Remove Successfully"<<endl; 
-                                }
-                                else{
-                                    cout<<"Invalid Input...! Product not exist... Try Again.."<<endl;
-                                    goto ProductRemoving; 
-                                }
+                                    }
+                                    else{
+                                    cout<<"Invalid Input...! Product not exist... Try Again.."<<endl; 
+                                    }
+                                }while(pid<=0 || pid>((int)item.size()));
                             }
                             break;
                         }
@@ -223,21 +241,28 @@ while(choice!=0){
             }
             case 6:{
                 double pa, duration, interest;
-                cout<<"Enter Loan Principle Amount (PKR) : "; Pamount: cin>>pa;
+                cout<<"Enter Loan Principle Amount (PKR) : ";
+                do{ checkvalue(pa);
                 if(pa<=0){
                     cout<<"Invalid Input...Enter Amount Again : ";
-                    goto Pamount;
                 }
+                }while(pa<=0);
 
-                cout<<"Enter Loan Duration (Years) : "; LDuration: cin>>duration;
-                if(duration<=0){
+                cout<<"Enter Loan Duration (Years) : "; 
+                do{
+                    checkvalue(duration);
+                    if(duration<=0){
                     cout<<"Invalid Input... Enter Duration Again : ";
-                    goto LDuration;
-                }
-                cout<<"Enter Loan Annual Interest Rate (%) : "; Irate: cin>>interest;
-                if(interest<0){
+                    }
+                }while(duration<=0);
+
+                cout<<"Enter Loan Annual Interest Rate (%) : ";
+                do{ 
+                    checkvalue(interest);
+                    if(interest<0){
                     cout<<"Invalid Input... Enter interest Rate Again : ";
                 }
+                }while(interest<0);
 
                 loanAnalysis a1(pa, duration, interest);
                 a1.showLoanAnalysis();
@@ -247,14 +272,27 @@ while(choice!=0){
                 cout<<"\n\n\n--- Break Even Analysis ---"<<endl;
 
                 double texpense, S_price, P_price, margin, resultant;
-                cout<<"Enter Fixed cost (Montly Fixed Expenses)     : "; FExpense: cin>>texpense;
-                if(texpense<=0){ cout<<"Invalid Input.... Enter Fixed Cost Again     : "; goto FExpense; }
+                cout<<"Enter Fixed cost (Montly Fixed Expenses)     : "; 
+                do{
+                    checkvalue(texpense);
+                    if(texpense<=0){ cout<<"Invalid Input.... Enter Fixed Cost Again     : "; 
+                     }
+                }while(texpense<=0);
+                
 
-                cout<<"Enter Selling-cost Per Unit                  : "; Scost:   cin>>S_price;
-                if(S_price<=0){ cout<<"Invalid Input.... Enter Selling Price Again  : "; goto Scost; }
+                cout<<"Enter Selling-cost Per Unit                  : ";
+                do{
+                    checkvalue(S_price);
+                    if(S_price<=0){ cout<<"Invalid Input.... Enter Selling Price Again  : ";
+                    }
+                }while(S_price<=0);
 
-                cout<<"Enter Production Cost Per Unit               : "; Pcost:   cin>>P_price;
-                if(P_price<=0){ cout<<"Invalid Input... Enter Production Cost Again : "; goto Pcost; }
+                cout<<"Enter Production Cost Per Unit               : ";
+                do{
+                    checkvalue(P_price);
+                    if(P_price<=0){ cout<<"Invalid Input... Enter Production Cost Again : ";
+                    }
+                }while(P_price<=0);
 
                 margin= S_price-P_price;
                 if(margin<=0){ cout << "\nError: Contribution margin is zero or negative. Break-even cannot be reached." << endl;}
@@ -267,38 +305,69 @@ while(choice!=0){
             }
             case 8:{
                 AltmanzScore z;
-                double wc, lia, asset, retain, ebit, mv, sale, zvalue;
+                double wc, lia, asset, retain, ebit, mv, sale, zValue;
                 
-                cout<<"Enter Asset Value (PKR)                : "; TAsset:  cin>>asset;
-                if(asset<0){  cout<<"Invalid Input... Enter Asset Value Again      : "; goto TAsset;  }
+                cout<<"Enter Asset Value (PKR)                : "; 
+                do{
+                    checkvalue(asset);
+                    if(asset<0){  cout<<"Invalid Input... Enter Asset Value Again      : ";
+                    }
+                }while(asset<0);
                 
-                cout<<"Enter Liabilities (PKR)                : "; TLia:    cin>>lia;
-                if(lia<0){  cout<<"Invalid Input... Enter Liabilities (pkr)        : "; goto TLia;  }
                 
-                cout<<"Enter Retained Erning (PKR)            : "; TRetain: cin>>retain;
-                if(retain<0){  cout<<"Invalid Input... Enter Retained Earnings Again : "; goto TRetain;  }
-        
-                cout<<"Enter EBIT- operating Income (PKR)     : "; TEBIT:   cin>>ebit;
-                if(ebit<0){  cout<<"Invalid Input... Enter operating Income Again  : "; goto TEBIT;  }
-        
-                cout<<"Enter Market Value (PKR)               : "; MVAAl:   cin>>mv;
-                if(mv<0){  cout<<"Invalid Input... Enter Market Value Again        : "; goto MVAAl;  }
-        
-                cout<<"Enter Sales Value (PKR)                : "; TSales:  cin>>sale;
-                if(sale<0){  cout<<"Invalid Input... Enter Sales (PKR) Again       : "; goto TSales;  }
-                wc=asset-lia;
-                zvalue= z.calculate(wc, asset, lia, mv, sale, retain, ebit);
+                cout<<"Enter Liabilities (PKR)                : "; 
+                do{
+                    checkvalue(lia);
+                    if(lia<0){  cout<<"Invalid Input... Enter Liabilities (pkr)        : ";     
+                    }
+                }while(lia<0);
                 
-                cout << "\nCalculated Altman Z-Score: " << zvalue << endl;
-                cout << "Category: " << z.getrisk(z.calculate(wc, asset, lia, mv, sale, retain, ebit)) << endl;
+                cout<<"Enter Retained Erning (PKR)            : ";
+                do{
+                    checkvalue(retain);
+                    if(retain<0){  cout<<"Invalid Input... Enter Retained Erning Again : ";
+                    }
+                }while(retain<0);
+                
         
+                cout<<"Enter EBIT- operating Income (PKR)     : "; 
+                do{
+                    checkvalue(ebit);
+                    if(ebit<0){  cout<<"Invalid Input... Enter operating Income Again  : "; 
+                    }
+                }while(ebit<0);
+                
+        
+                cout<<"Enter Market Value (PKR)               : "; 
+                do{
+                    checkvalue(mv);
+                    if(mv<0){  cout<<"Invalid Input... Enter Market Value Again        : "; 
+                    }
+                }while(mv<0);
+        
+                cout<<"Enter Sales Value (PKR)                : "; 
+                do{
+                    checkvalue(sale);
+                    if(sale<0){  cout<<"Invalid Input... Enter Sales (PKR) Again       : "; 
+                    }
+                }while(sale<0);
 
+                wc=asset-lia;
+                // z.calculate(wc, asset, lia, mv, sale, retain, ebit);
+
+                zValue = z.calculate(wc, asset, lia, mv, sale, retain, ebit);
+                cout << "\nCalculated Altman Z-Score: " << zValue << endl;
+                cout << "Category: " << z.getrisk(zValue) << endl;
                 break;
             }
             case 9:{
                 int sims;
-                cout << "Enter Number of Simulations to Run (e.g., 5000): "; TSIMS: cin >> sims;
-                if(sims<0){  cout<<"Invalid Input... Enter Simulation Again       : "; goto TSIMS;  }
+                cout << "Enter Number of Simulations to Run (e.g., 5000): "; 
+                do{
+                    checkvalue(sims);
+                    if(sims<0){  cout<<"Invalid Input... Enter Simulation Again       : "; 
+                    }
+                }while(sims<0);
 
                 MonteCarloSimulator::runSimulation(b1, sims);
                 
@@ -310,7 +379,7 @@ while(choice!=0){
                 cout << "1. Demand Surge (+15% Revenue)" << endl;
                 cout << "2. Economic Slowdown (+10% Operating Overhead)" << endl;
                 int evChoice;
-                cin >> evChoice;
+                checkvalue(evChoice);
                 if (evChoice == 1) {
                     DemandIncrease surge(15.0);
                     surge.applyEffect(b1);
